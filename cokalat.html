@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coklat Minda | Pemangkin Fokus dan Kecerdasan</title>
+    
+    <meta name="description" content="Coklat Minda premium dari Terengganu. Diperkaya dengan ramuan semulajadi untuk meningkatkan fokus, memori dan tenaga mental.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==================== 
+           VARIABLES & RESET
+           ==================== */
+        :root {
+            /* Warna Tema: Coklat (Premium), Emas (Aksen), Biru Pudar (Ketenangan) */
+            --color-primary: #5D4037;      /* Coklat Tua (Teks Utama) */
+            --color-secondary: #FFD700;    /* Emas (Aksen) */
+            --color-accent: #64B5F6;       /* Biru Laut Pudar (Manfaat) */
+            --color-background: #F5F5F5;   /* Kelabu Cair/Krim */
+            --color-text-dark: #333;
+            --color-text-light: #fff;
+            --padding-section: 60px 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-background);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: var(--padding-section);
+        }
+
+        /* ==================== 
+           BUTTONS & UTILITIES
+           ==================== */
+        .btn {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #fdd835; 
+            transform: translateY(-2px);
+        }
+
+        /* ==================== 
+           HEADER & NAVIGATION
+           ==================== */
+        header {
+            background-color: var(--color-primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        .nav-links a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* ==================== 
+           HERO SECTION
+           ==================== */
+        #home {
+            background-color: #795548; /* Coklat Sederhana */
+            background-image: linear-gradient(135deg, #4E342E 0%, #795548 100%);
+            padding: 100px 0;
+            text-align: center;
+            color: var(--color-text-light);
+        }
+
+        #home h1 {
+            font-size: 2.8em; /* Mobile size */
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+
+        #home .tagline {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 300;
+        }
+
+        /* ==================== 
+           TENTANG KAMI (ABOUT)
+           ==================== */
+        #about {
+            background-color: var(--color-background);
+            text-align: center;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-text {
+            max-width: 800px;
+        }
+        
+        .about-image {
+            width: 80%;
+            max-width: 350px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==================== 
+           MANFAAT SECTION
+           ==================== */
+        #benefits {
+            background-color: #EFEBE9; /* Coklat Pudar Sangat Cair */
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr; /* Mobile: 1 column */
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            border-left: 5px solid var(--color-accent);
+        }
+
+        .benefit-icon {
+            font-size: 2em;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2em;
+            color: var(--color-primary);
+        }
+
+        /* ==================== 
+           HARGA / PAKEJ SECTION
+           ==================== */
+        #pricing {
+            background-color: var(--color-background);
+            text-align: center;
+        }
+
+        .pricing-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1fr; /* Mobile: 1 column */
+            margin-top: 30px;
+        }
+
+        .price-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--color-secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-card h3 {
+            font-size: 1.5em;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin: 15px 0;
+            display: block;
+        }
+        
+        .price-tag small {
+            font-size: 0.5em;
+            color: #777;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .features-list li {
+            padding: 5px 0;
+            border-bottom: 1px dotted #eee;
+            color: #555;
+        }
+        
+        /* ==================== 
+           HUBUNGI KAMI (CONTACT)
+           ==================== */
+        #contact {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            text-align: center;
+        }
+
+        #contact h2 {
+            color: var(--color-secondary);
+        }
+        
+        .contact-details a {
+            display: block;
+            color: var(--color-secondary);
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== 
+           FOOTER
+           ==================== */
+        footer {
+            background-color: #3e2723; /* Coklat lebih gelap */
+            color: #ccc;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* ==================== 
+           MEDIA QUERIES (Desktop View)
+           ==================== */
+        @media (min-width: 768px) {
+            
+            #home h1 {
+                font-size: 4em;
+            }
+            
+            .about-content {
+                flex-direction: row;
+                text-align: left;
+            }
+            
+            .about-image {
+                width: 50%;
+                order: 2;
+            }
+            
+            .about-text {
+                width: 50%;
+                padding-right: 40px;
+            }
+
+            .benefits-grid, .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="logo">COKLAT MINDA</a>
+            
+            <nav class="nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#about">Mengenai Kami</a>
+                <a href="#benefits">Manfaat</a>
+                <a href="#pricing">Harga</a>
+                <a href="#contact">Hubungi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container">
+            <h1>Tingkatkan Fokus. Sempurnakan Memori.</h1>
+            <p class="tagline">Coklat Minda: Gabungan Coklat Premium dan Ramuan Pilihan untuk Kecerdasan Optimum. Pilihan Terbaik Pelajar dan Profesional.</p>
+            <a href="#pricing" class="btn">LIHAT PAKEJ SEKARANG</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>🥇 Mengenai Coklat Minda</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Diasaskan di <strong style="color: var(--color-secondary);">Terengganu</strong>, Coklat Minda lahir daripada kajian mendalam tentang nutrisi yang diperlukan oleh otak. Kami percaya bahawa makanan tambahan untuk otak seharusnya lazat dan mudah diambil, bukan sekadar pil.</p>
+                    <p>Produk kami dihasilkan menggunakan biji koko premium dengan kombinasi ramuan semulajadi seperti <strong style="color: var(--color-primary);">Gingko Biloba, Kismis dan Madu</strong> yang terkenal dengan manfaatnya terhadap fungsi kognitif.</p>
+                    <p>Setiap gigitan Coklat Minda bukan sahaja memberikan kepuasan rasa coklat sebenar, tetapi juga bekalan nutrisi untuk membantu anda kekal fokus, tenang, dan cerdas sepanjang hari.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/400x300?text=Imej+Utama+Coklat+Minda" alt="Gambar Coklat Minda yang menarik">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits">
+        <div class="container">
+            <h2 style="color: var(--color-primary);">🧠 3 Manfaat Utama Coklat Minda</h2>
+            <div class="benefits-grid">
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">💡</span>
+                    <h3>Meningkatkan Fokus</h3>
+                    <p>Kombinasi koko dan Gingko Biloba membantu melancarkan aliran darah ke otak, membolehkan anda kekal fokus lebih lama ketika belajar atau bekerja.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">📖</span>
+                    <h3>Menguatkan Memori</h3>
+                    <p>Kismis dan ramuan terpilih dipercayai membantu menguatkan daya ingatan dan memudahkan proses pembelajaran, sesuai untuk peperiksaan.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <span class="benefit-icon">⚡</span>
+                    <h3>Tenaga Berterusan</h3>
+                    <p>Tanpa lonjakan gula yang mendadak, coklat kami memberikan tenaga yang stabil, melawan keletihan mental dan kelesuan.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <h2>💰 Pakej Terbaik untuk Kecerdasan Anda</h2>
+            <div class="pricing-grid">
+                
+                <div class="price-card">
+                    <h3>Pek Pengenalan</h3>
+                    <p>Untuk yang baru ingin mencuba keberkesanan.</p>
+                    <span class="price-tag">RM 35<small>/Pek</small></span>
+                    <ul class="features-list">
+                        <li>✅ 1 Botol Coklat Minda</li>
+                        <li>✅ Sesuai untuk 1 minggu</li>
+                        <li>❌ Penghantaran Percuma</li>
+                    </ul>
+                    <a href="https://wa.me/601121982971?text=Saya%20berminat%20dengan%20Pek%20Pengenalan%20(RM35)" class="btn">Pesan Sekarang</a>
+                </div>
+                
+                <div class="price-card" style="border-top: 5px solid var(--color-primary);">
+                    <h3>Pek Fokus (Popular)</h3>
+                    <p>Nilai terbaik untuk kegunaan sebulan.</p>
+                    <span class="price-tag">RM 60<small>/2 Pek</small></span>
+                    <ul class="features-list">
+                        <li>✅ 2 Botol Coklat Minda</li>
+                        <li>✅ Jimat RM10</li>
+                        <li>✅ Penghantaran Percuma (Semenanjung)</li>
+                    </ul>
+                    <a href="https://wa.me/601121982971?text=Saya%20berminat%20dengan%20Pek%20Fokus%20(RM60)" class="btn" style="background-color: var(--color-primary); color: var(--color-text-light);">Pesan Sekarang</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Pek Keluarga</h3>
+                    <p>Sesuai untuk seisi keluarga atau untuk stok.</p>
+                    <span class="price-tag">RM 130<small>/5 Pek</small></span>
+                    <ul class="features-list">
+                        <li>✅ 5 Botol Coklat Minda</li>
+                        <li>✅ Potongan Harga Istimewa</li>
+                        <li>✅ Penghantaran Percuma ke Seluruh Malaysia</li>
+                    </ul>
+                    <a href="https://wa.me/601121982971?text=Saya%20berminat%20dengan%20Pek%20Keluarga%20(RM130)" class="btn">Pesan Sekarang</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Hubungi Kami</h2>
+            <p>Sedia untuk merasai perbezaan Coklat Minda? Hubungi wakil kami hari ini!</p>
+            
+            <div class="contact-details">
+                <a href="tel:01121982971">📞 Telefon (WhatsApp): 011-21982971</a>
+                <a href="mailto:sales@coklatminda.com">📧 Emel: sales@coklatminda.com</a>
+                <p style="margin-top: 20px;">📍 **Pusat Operasi:** Terengganu, Malaysia.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Coklat Minda. Semua Hak Cipta Terpelihara. | <a href="https://wa.me/601121982971" style="color: var(--color-secondary); text-decoration: none;">Hubungi Kami</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
